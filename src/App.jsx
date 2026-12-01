@@ -44,7 +44,8 @@ function App() {
       try {
         const { data } = await supabase
           .from('site_config')
-          .select('*')
+          // Colunas liberadas ao visitante (as demais, como tokens, são bloqueadas no banco)
+          .select('id, hero_title, hero_subtitle, whatsapp_number, instagram_url, about_text_p1, about_text_p2, dias_bloqueados, horarios_bloqueados, agenda_horarios')
           .eq('id', 1)
           .single();
         if (data) {
